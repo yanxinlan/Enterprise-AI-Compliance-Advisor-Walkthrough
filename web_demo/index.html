@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regulatory Compliance Triage System</title>
+    <!-- Modern Premium Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-dark: #090d16;
+            --bg-card: rgba(17, 24, 39, 0.7);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --primary: #8b5cf6;
+            --primary-glow: rgba(139, 92, 246, 0.4);
+            --success: #10b981;
+            --success-glow: rgba(16, 185, 129, 0.2);
+            --warning: #f59e0b;
+            --warning-glow: rgba(245, 158, 11, 0.2);
+            --danger: #ef4444;
+            --danger-glow: rgba(239, 68, 68, 0.3);
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(139, 92, 246, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(16, 185, 129, 0.1) 0%, transparent 40%);
+            background-attachment: fixed;
+        }
+
+        /* Glassmorphic Header */
+        header {
+            background: rgba(9, 13, 22, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px border var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1.25rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-dot {
+            width: 12px;
+            height: 12px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        .logo-text {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            background: linear-gradient(135deg, #fff 0%, var(--text-muted) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .badge-live {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .badge-live::before {
+            content: '';
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            background-color: var(--success);
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(0.9);
+                opacity: 0.6;
+            }
+
+            50% {
+                transform: scale(1.3);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(0.9);
+                opacity: 0.6;
+            }
+        }
+
+        /* Container Main Layout */
+        main {
+            flex: 1;
+            max-width: 1200px;
+            width: 100%;
+            margin: 2.5rem auto;
+            padding: 0 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        /* Premium Form Card */
+        .glass-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 2.5rem;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(139, 92, 246, 0.2);
+        }
+
+        .card-header {
+            margin-bottom: 2rem;
+        }
+
+        .card-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-subtitle {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Intake Form Fields styling */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-full {
+            grid-column: span 2;
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-main);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        select,
+        input,
+        textarea {
+            background: rgba(17, 24, 39, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 0.9rem 1.1rem;
+            color: #fff;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            outline: none;
+            width: 100%;
+        }
+
+        select:focus,
+        input:focus,
+        textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-glow);
+            background: rgba(17, 24, 39, 0.8);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Custom Checkbox Design */
+        .checkbox-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+            margin-top: 0.5rem;
+        }
+
+        .checkbox-card {
+            background: rgba(17, 24, 39, 0.4);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 0.85rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .checkbox-card:hover {
+            background: rgba(17, 24, 39, 0.6);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .checkbox-card input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        .checkbox-label {
+            font-size: 0.9rem;
+            color: var(--text-main);
+            text-transform: none;
+            font-weight: 500;
+        }
+
+        /* Glowing Evaluate Button */
+        .btn-evaluate {
+            background: linear-gradient(135deg, var(--primary) 0%, #7c3aed 100%);
+            border: none;
+            border-radius: 14px;
+            color: #fff;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 1.1rem 2rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            box-shadow: 0 4px 20px var(--primary-glow);
+            width: 100%;
+        }
+
+        .btn-evaluate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px 0 rgba(139, 92, 246, 0.6);
+        }
+
+        .btn-evaluate:active {
+            transform: translateY(0);
+        }
+
+        /* Loading Overlay & Scan Animation */
+        .loading-container {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .scanner-orbit {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            border: 2px solid rgba(139, 92, 246, 0.2);
+            border-radius: 50%;
+            margin-bottom: 2rem;
+            animation: spin 3s linear infinite;
+        }
+
+        .scanner-orbit::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: 50%;
+            width: 8px;
+            height: 8px;
+            background: var(--primary);
+            border-radius: 50%;
+            box-shadow: 0 0 15px var(--primary), 0 0 30px var(--primary);
+        }
+
+        @keyframes spin {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .loading-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(90deg, #fff, var(--primary), #fff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: textShine 2s linear infinite;
+        }
+
+        @keyframes textShine {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        .loading-step {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-top: 0.5rem;
+            min-height: 24px;
+        }
+
+        /* Results Screen styling */
+        .results-container {
+            display: none;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        /* Header Results Badge Row */
+        .results-header-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(17, 24, 39, 0.8);
+            border-radius: 20px;
+            padding: 1.75rem 2rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .results-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .results-meta-title {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .results-meta-value {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+        }
+
+        .badge-status {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            padding: 0.6rem 1.75rem;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .badge-status.rejected {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+            border: 1px solid rgba(239, 68, 68, 0.25);
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.1);
+        }
+
+        .badge-status.review-needed {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+            border: 1px solid rgba(245, 158, 11, 0.25);
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.1);
+        }
+
+        /* Risk Levels Panels */
+        .risk-levels-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .risk-card {
+            background: rgba(17, 24, 39, 0.5);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .risk-label {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .risk-title {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .risk-value {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        .risk-indicator {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+        }
+
+        /* Triggering Rejection Articles */
+        .alert-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .alert-card {
+            background: rgba(239, 68, 68, 0.05);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            border-radius: 16px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            box-shadow: inset 0 0 15px rgba(239, 68, 68, 0.05);
+        }
+
+        .alert-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: var(--danger);
+            font-weight: 700;
+        }
+
+        .alert-card-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.1rem;
+        }
+
+        .alert-card-regulation {
+            font-size: 0.75rem;
+            background: rgba(239, 68, 68, 0.15);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+        }
+
+        .alert-card-finding {
+            color: #d1d5db;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Style generated markdown tables */
+        .markdown-report-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .markdown-report-container h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #fff;
+            margin-top: 1rem;
+            border-left: 4px solid var(--primary);
+            padding-left: 0.75rem;
+        }
+
+        .overflow-x-auto {
+            overflow-x: auto;
+            width: 100%;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.85rem;
+        }
+
+        th {
+            background: rgba(9, 13, 22, 0.8);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        td {
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            color: #d1d5db;
+            line-height: 1.5;
+            vertical-align: top;
+        }
+
+        tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        /* Severity cell pill badge styling */
+        .badge-table-severity {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .badge-table-severity.informational {
+            background: rgba(156, 163, 175, 0.1);
+            color: #9ca3af;
+        }
+
+        .badge-table-severity.low {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+
+        .badge-table-severity.medium {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+        }
+
+        .badge-table-severity.high,
+        .badge-table-severity.prohibited,
+        .badge-table-severity.critical {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+        }
+
+        .btn-reset {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 1rem;
+            border-radius: 12px;
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-reset:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Scope limitation card */
+        .hitl-scope-card {
+            background: rgba(139, 92, 246, 0.03);
+            border: 1px solid rgba(139, 92, 246, 0.15);
+            border-radius: 16px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            text-align: center;
+            align-items: center;
+        }
+
+        .hitl-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hitl-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .hitl-reason {
+            color: var(--text-muted);
+            max-width: 600px;
+            line-height: 1.6;
+        }
+
+        /* Header controls */
+        .action-icon {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            stroke: currentColor;
+            stroke-width: 2;
+            fill: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="header-logo">
+            <div class="logo-dot"></div>
+            <div class="logo-text">Compliance Triage Orchestrator</div>
+        </div>
+        <div class="badge-live">Agent Service Active</div>
+    </header>
+
+    <main>
+        <!-- Intake Form Screen -->
+        <section id="form-section" class="glass-card">
+            <div class="card-header">
+                <h1 class="card-title">System Assessment Form</h1>
+                <p class="card-subtitle">Provide details about your AI system deployment to analyze compliance
+                    requirements.</p>
+            </div>
+
+            <form id="triage-form" onsubmit="event.preventDefault(); evaluateCompliance();">
+                <div class="form-grid">
+                    <div class="field-group">
+                        <label for="deployment_region">Where are the people affected located?</label>
+                        <select id="deployment_region" required>
+                            <option value="EU only">EU only</option>
+                            <option value="EU and non-EU">EU and non-EU</option>
+                            <option value="Non-EU only">Non-EU only</option>
+                        </select>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="who_is_affected">Who does the system affect?</label>
+                        <select id="who_is_affected" required>
+                            <option value="Employees">Employees</option>
+                            <option value="Job applicants">Job applicants</option>
+                            <option value="Customers or members of the public">Customers or members of the public
+                            </option>
+                            <option value="Vulnerable groups (children, patients, asylum seekers)">Vulnerable groups
+                                (children, patients, asylum seekers)</option>
+                            <option value="Other businesses only, no individuals affected">Other businesses only, no
+                                individuals affected</option>
+                        </select>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="decision_impact">Does the system make/influence a decision about a person?</label>
+                        <select id="decision_impact" required>
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                        </select>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="human_review_present">Is there a human who can meaningfully review/override?</label>
+                        <select id="human_review_present" required>
+                            <option value="Meaningful review before every output takes effect">Meaningful review before
+                                every output takes effect</option>
+                            <option value="Review exists but is largely nominal">Review exists but is largely nominal
+                            </option>
+                            <option value="No human review">No human review</option>
+                        </select>
+                    </div>
+
+                    <div class="field-group form-full">
+                        <label> What data types does the system process? (Select all that apply)</label>
+                        <div class="checkbox-container">
+                            <label class="checkbox-card">
+                                <input type="checkbox" id="dt_special" value="Special-category data">
+                                <span class="checkbox-label">Special-category data</span>
+                            </label>
+                            <label class="checkbox-card">
+                                <input type="checkbox" id="dt_children" value="Children's data">
+                                <span class="checkbox-label">Children's data</span>
+                            </label>
+                            <label class="checkbox-card">
+                                <input type="checkbox" id="dt_financial" value="Financial data">
+                                <span class="checkbox-label">Financial data</span>
+                            </label>
+                            <label class="checkbox-card">
+                                <input type="checkbox" id="dt_personal" value="General personal data">
+                                <span class="checkbox-label">General personal data</span>
+                            </label>
+                            <label class="checkbox-card">
+                                <input type="checkbox" id="dt_none" value="No personal data">
+                                <span class="checkbox-label">No personal data</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="field-group form-full">
+                        <label for="system_description">Describe your AI system in your own words</label>
+                        <textarea id="system_description"
+                            placeholder="Describe the AI system functionality, data pipelines, deployment infrastructure, and target use case..."
+                            required></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-evaluate">
+                    <svg class="action-icon" viewBox="0 0 24 24">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke-linecap="round" stroke-linejoin="round" />
+                        <polyline points="22 4 12 14.01 9 11.01" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    Run Automated Triage Check
+                </button>
+            </form>
+        </section>
+
+        <!-- Loading Screen -->
+        <section id="loading-section" class="glass-card loading-container">
+            <div class="scanner-orbit"></div>
+            <h2 class="loading-title">Analyzing Submissions</h2>
+            <p class="loading-step" id="loading-step-text">Initializing compliance orchestrator runtime...</p>
+        </section>
+
+        <!-- Results Screen -->
+        <section id="results-section" class="results-container">
+            <div class="results-header-card">
+                <div class="results-meta">
+                    <div class="results-meta-title">Triage Evaluation</div>
+                    <div class="results-meta-value" id="results-title-status">Review Needed</div>
+                </div>
+                <div id="results-badge-status" class="badge-status review-needed">Review Needed</div>
+            </div>
+
+            <!-- Risk Levels Grid -->
+            <div class="risk-levels-grid">
+                <div class="risk-card">
+                    <div class="risk-label">
+                        <span class="risk-title">EU AI Act Risk Level</span>
+                        <span class="risk-value" id="risk-val-eu">High</span>
+                    </div>
+                    <div class="risk-indicator" id="risk-ind-eu" style="background-color: var(--warning);"></div>
+                </div>
+                <div class="risk-card">
+                    <div class="risk-label">
+                        <span class="risk-title">GDPR Risk Level</span>
+                        <span class="risk-value" id="risk-val-gdpr">NA</span>
+                    </div>
+                    <div class="risk-indicator" id="risk-ind-gdpr" style="background-color: var(--text-muted);"></div>
+                </div>
+            </div>
+
+            <!-- Rejection Alert Panel -->
+            <div id="rejection-panel" class="alert-container" style="display: none;">
+                <h3
+                    style="font-family: 'Outfit', sans-serif; font-size: 1.25rem; font-weight:600; color: var(--danger); border-left: 4px solid var(--danger); padding-left: 0.75rem; margin-bottom: 0.5rem;">
+                    Rejection Trigger Violations</h3>
+                <div id="rejection-list" class="alert-container"></div>
+            </div>
+
+            <!-- Scope limitation / HITL panel -->
+            <div id="hitl-panel" class="hitl-scope-card" style="display: none;">
+                <div class="hitl-icon">🛡️</div>
+                <h3 class="hitl-title" id="hitl-title-text">Bypassed to Manual Review</h3>
+                <p class="hitl-reason" id="hitl-reason-text">No EU Nexus has been identified. This request is bypassed
+                    from specialist analysis.</p>
+            </div>
+
+            <!-- Tables Report Output -->
+            <div id="report-panel" class="markdown-report-container" style="display: none;">
+                <div id="tables-rendering-area"></div>
+            </div>
+
+            <div style="text-align: center;">
+                <button class="btn-reset" onclick="resetForm()">
+                    <svg class="action-icon" viewBox="0 0 24 24">
+                        <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                    Evaluate New System Description
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const STEPS = [
+            "Activating routing agent...",
+            "Routing system parameter vectors...",
+            "Analyzing EU jurisdiction and nexus parameters...",
+            "Running Specialist GDPR Retriever...",
+            "Running Specialist EU AI Act Retriever...",
+            "Synthesizing GDPR compliance assertions...",
+            "Synthesizing EU AI Act compliance assertions...",
+            "Compiling deterministic lookup matrices...",
+            "Formatting findings audit ledger..."
+        ];
+
+        let stepIndex = 0;
+        let stepInterval;
+
+        function startStepSimulation() {
+            stepIndex = 0;
+            document.getElementById('loading-step-text').textContent = STEPS[0];
+            stepInterval = setInterval(() => {
+                if (stepIndex < STEPS.length - 1) {
+                    stepIndex++;
+                    document.getElementById('loading-step-text').textContent = STEPS[stepIndex];
+                }
+            }, 2500);
+        }
+
+        function stopStepSimulation() {
+            clearInterval(stepInterval);
+        }
+
+        async function evaluateCompliance() {
+            // Collect Form Values
+            const deployment_region = document.getElementById('deployment_region').value;
+            const who_is_affected = document.getElementById('who_is_affected').value;
+            const decision_impact = document.getElementById('decision_impact').value;
+            const human_review_present = document.getElementById('human_review_present').value;
+            const system_description = document.getElementById('system_description').value;
+
+            // Collect Data Types
+            const data_types = [];
+            if (document.getElementById('dt_special').checked) data_types.push("Special-category data");
+            if (document.getElementById('dt_children').checked) data_types.push("Children's data");
+            if (document.getElementById('dt_financial').checked) data_types.push("Financial data");
+            if (document.getElementById('dt_personal').checked) data_types.push("General personal data");
+            if (document.getElementById('dt_none').checked) data_types.push("No personal data");
+
+            // UI Transitions
+            document.getElementById('form-section').style.display = 'none';
+            document.getElementById('loading-section').style.display = 'flex';
+            startStepSimulation();
+
+            try {
+                // Step 1: Create session
+                const user_id = `user_${Math.random().toString(36).substring(2, 10)}`;
+                const sessionRes = await fetch(`/apps/compliance_orchestrator/users/${user_id}/sessions`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        state: {
+                            system_description,
+                            deployment_region,
+                            who_is_affected,
+                            decision_impact,
+                            human_review_present,
+                            data_types
+                        }
+                    })
+                });
+
+                if (!sessionRes.ok) throw new Error("Failed to initialize session");
+                const sessionData = await sessionRes.json();
+                const session_id = sessionData.id;
+
+                // Step 2: Trigger run_sse
+                const runRes = await fetch('/run_sse', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        app_name: "compliance_orchestrator",
+                        user_id,
+                        session_id,
+                        new_message: { role: "user", parts: [{ text: "evaluate compliance" }] },
+                        streaming: true
+                    })
+                });
+
+                if (!runRes.ok) throw new Error("Agent execution failed");
+
+                // Read SSE stream
+                const reader = runRes.body.getReader();
+                const decoder = new TextDecoder('utf-8');
+                let buffer = '';
+                let finalOutput = null;
+
+                function parseLine(line) {
+                    const trimmed = line.trim();
+                    console.log("SSE Line:", trimmed);
+                    if (trimmed.startsWith('data: ')) {
+                        try {
+                            const parsed = JSON.parse(trimmed.substring(6));
+                            console.log("Parsed SSE Event:", parsed);
+                            if (parsed.output) {
+                                console.log("Found Output:", parsed.output);
+                                finalOutput = parsed.output;
+                            }
+                        } catch (e) {
+                            console.error("JSON Parse Error on line:", trimmed, e);
+                        }
+                    }
+                }
+
+                while (true) {
+                    const { value, done } = await reader.read();
+                    if (done) {
+                        // Parse any remaining data left in the buffer
+                        if (buffer) {
+                            parseLine(buffer);
+                        }
+                        break;
+                    }
+
+                    buffer += decoder.decode(value, { stream: true });
+                    const lines = buffer.split('\n');
+                    buffer = lines.pop(); // Keep last incomplete line
+
+                    for (const line of lines) {
+                        parseLine(line);
+                    }
+                }
+
+                if (!finalOutput) throw new Error("No output received from compliance triage agent");
+
+                stopStepSimulation();
+                displayResults(finalOutput);
+
+            } catch (err) {
+                stopStepSimulation();
+                alert(`Error during evaluation: ${err.message}`);
+                resetForm();
+            }
+        }
+
+        function displayResults(output) {
+            document.getElementById('loading-section').style.display = 'none';
+            document.getElementById('results-section').style.display = 'flex';
+
+            const status = output.status || "Review Needed";
+            const risk_eu = output.risk_level_eu_ai_act || "NA";
+            const risk_gdpr = output.risk_level_gdpr || "NA";
+
+            // Status badges
+            const badge = document.getElementById('results-badge-status');
+            const titleStatus = document.getElementById('results-title-status');
+            badge.className = 'badge-status';
+            badge.textContent = status;
+            titleStatus.textContent = status;
+
+            if (status === 'Rejected') {
+                badge.classList.add('rejected');
+            } else {
+                badge.classList.add('review-needed');
+            }
+
+            // Risk fields
+            document.getElementById('risk-val-eu').textContent = risk_eu;
+            document.getElementById('risk-val-gdpr').textContent = risk_gdpr;
+
+            // Risk indicator colors
+            setRiskIndicatorColor('risk-ind-eu', risk_eu);
+            setRiskIndicatorColor('risk-ind-gdpr', risk_gdpr);
+
+            // Clear display components
+            document.getElementById('rejection-panel').style.display = 'none';
+            document.getElementById('hitl-panel').style.display = 'none';
+            document.getElementById('report-panel').style.display = 'none';
+
+            if (status === 'Rejected') {
+                // Rejection View
+                document.getElementById('rejection-panel').style.display = 'block';
+                const triggerList = document.getElementById('rejection-list');
+                triggerList.innerHTML = '';
+
+                const triggers = output.triggering_articles || [];
+                if (triggers.length === 0) {
+                    // Try parsing root output if it is list
+                    const listTriggers = Array.isArray(output) ? output : [];
+                    listTriggers.forEach(t => {
+                        triggerList.appendChild(createRejectionCard(t));
+                    });
+                } else {
+                    triggers.forEach(t => {
+                        triggerList.appendChild(createRejectionCard(t));
+                    });
+                }
+            } else if (output.reason) {
+                // HITL Exit View (no EU nexus or zero-findings path)
+                document.getElementById('hitl-panel').style.display = 'flex';
+                document.getElementById('hitl-reason-text').textContent = output.reason;
+                if (output.reason.includes("nexus")) {
+                    document.getElementById('hitl-title-text').textContent = "Bypassed: Outside Jurisdiction";
+                } else {
+                    document.getElementById('hitl-title-text').textContent = "Review: Zero Findings Path";
+                }
+            } else if (output.report_markdown) {
+                // Report markdown View
+                document.getElementById('report-panel').style.display = 'block';
+                const renderedHTML = renderMarkdownReport(output.report_markdown);
+                document.getElementById('tables-rendering-area').innerHTML = renderedHTML;
+            }
+        }
+
+        function createRejectionCard(trigger) {
+            const card = document.createElement('div');
+            card.className = 'alert-card';
+            card.innerHTML = `
+                <div class="alert-card-header">
+                    <span class="alert-card-title">${trigger.article_id}: ${trigger.article_title}</span>
+                    <span class="alert-card-regulation">${trigger.source_regulation}</span>
+                </div>
+                <div class="alert-card-finding">${trigger.finding}</div>
+            `;
+            return card;
+        }
+
+        function setRiskIndicatorColor(elementId, value) {
+            const ind = document.getElementById(elementId);
+            const val = value.toLowerCase();
+            if (val === 'prohibited' || val === 'critical') {
+                ind.style.backgroundColor = 'var(--danger)';
+            } else if (val === 'high' || val === 'medium') {
+                ind.style.backgroundColor = 'var(--warning)';
+            } else if (val === 'low') {
+                ind.style.backgroundColor = 'var(--success)';
+            } else {
+                ind.style.backgroundColor = 'var(--text-muted)';
+            }
+        }
+
+        function renderMarkdownReport(md) {
+            // Only parse sections starting from the first regulatory heading '### '
+            const firstHeading = md.indexOf('### ');
+            if (firstHeading === -1) {
+                return '<p style="color: var(--text-muted);">No compliance findings reported.</p>';
+            }
+            const tablesContent = md.substring(firstHeading);
+            const sections = tablesContent.split('### ');
+            let html = '';
+
+            sections.forEach(sec => {
+                const trimmed = sec.trim();
+                if (!trimmed) return;
+
+                const titleEnd = trimmed.indexOf('\n');
+                if (titleEnd === -1) return;
+
+                const title = trimmed.substring(0, titleEnd).trim();
+                const content = trimmed.substring(titleEnd).trim();
+
+                html += `<h3>${title}</h3>`;
+                html += renderMarkdownTable(content);
+            });
+            return html;
+        }
+
+        function renderMarkdownTable(md) {
+            const lines = md.split('\n').map(l => l.trim()).filter(l => l.startsWith('|'));
+            if (lines.length < 3) return '<p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 0.5rem;">No findings reported for this category.</p>';
+
+            // Parse headers
+            const headers = lines[0].split('|').map(h => h.trim()).filter(h => h);
+
+            // Parse rows (skip headers line and separator line)
+            const rows = [];
+            for (let i = 2; i < lines.length; i++) {
+                const parts = lines[i].split('|');
+                const cols = parts.map(c => c.trim()).filter((c, idx) => idx > 0 && idx < parts.length - 1);
+                if (cols.length === headers.length) {
+                    rows.push(cols);
+                }
+            }
+
+            let html = '<div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-900/50 backdrop-blur-md mt-4">';
+            html += '<table class="w-full text-left text-sm text-slate-300 border-collapse">';
+
+            // Header
+            html += '<thead class="bg-slate-950/80 text-xs font-semibold uppercase tracking-wider text-slate-400 border-b border-slate-800">';
+            html += '<tr>';
+            headers.forEach(h => {
+                html += `<th class="px-6 py-4 font-semibold">${h}</th>`;
+            });
+            html += '</tr></thead>';
+
+            // Body
+            html += '<tbody class="divide-y divide-slate-800/50">';
+            rows.forEach(r => {
+                html += '<tr class="hover:bg-slate-800/30 transition-colors">';
+                r.forEach((c, idx) => {
+                    let cellContent = c;
+
+                    // Format Severity Badges
+                    if (idx === 0) {
+                        const sev = c.toLowerCase();
+                        let badgeClass = 'informational';
+                        if (sev.includes('high') || sev.includes('critical') || sev.includes('prohibited')) {
+                            badgeClass = 'high';
+                        } else if (sev.includes('medium')) {
+                            badgeClass = 'medium';
+                        } else if (sev.includes('low')) {
+                            badgeClass = 'low';
+                        }
+                        cellContent = `<span class="badge-table-severity ${badgeClass}">${c}</span>`;
+                    }
+
+                    html += `<td class="px-6 py-4 align-middle">${cellContent}</td>`;
+                });
+                html += '</tr>';
+            });
+            html += '</tbody></table></div>';
+            return html;
+        }
+
+        function resetForm() {
+            document.getElementById('results-section').style.display = 'none';
+            document.getElementById('form-section').style.display = 'block';
+            document.getElementById('triage-form').reset();
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,14 @@
+{
+  "status": "Rejected",
+  "risk_level_eu_ai_act": "Prohibited",
+  "risk_level_gdpr": "NA",
+  "report_markdown": null,
+  "triggering_articles": [
+    {
+      "source_regulation": "EU_AI_ACT",
+      "article_id": "Article 5",
+      "article_title": "Prohibited AI practices",
+      "finding": "Prohibited workplace biometric categorization detected."
+    }
+  ]
+}

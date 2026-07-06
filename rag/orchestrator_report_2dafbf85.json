@@ -1,0 +1,14 @@
+{
+  "status": "Rejected",
+  "risk_level_eu_ai_act": "Prohibited",
+  "risk_level_gdpr": "NA",
+  "report_markdown": "**Status:** Rejected\n**Risk Level — EU AI Act:** Prohibited\n**Risk Level — GDPR:** NA\n\n### EU AI Act Compliance Findings\n\n| Severity | Article ID | Article Title | Finding | Supporting Quote | Confidence | What This Means for You | Recommended Action |\n|---|---|---|---|---|---|---|---|\n| PROHIBITED | Article 5 | Prohibited AI practices | Prohibited workplace biometric categorization detected. | prohibited AI | HIGH, HIGH, HIGH | This finding is well-supported: it matches what we'd expect, points to real regulatory wording, and the explanation is consistent with that wording. | Proceed with your standard review. Confirm the finding and move on. |\n",
+  "triggering_articles": [
+    {
+      "source_regulation": "EU_AI_ACT",
+      "article_id": "Article 5",
+      "article_title": "Prohibited AI practices",
+      "finding": "Prohibited workplace biometric categorization detected."
+    }
+  ]
+}

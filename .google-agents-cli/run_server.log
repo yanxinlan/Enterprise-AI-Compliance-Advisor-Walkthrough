@@ -1,0 +1,144 @@
+2026-07-05 18:23:20,488 - INFO - service_factory.py:266 - Using in-memory memory service
+2026-07-05 18:23:20,488 - INFO - local_storage.py:88 - Using per-agent session storage rooted at /Users/x.yan/AntiGravity/Capstone_project
+2026-07-05 18:23:20,488 - INFO - local_storage.py:120 - Using per-agent artifact storage rooted at /Users/x.yan/AntiGravity/Capstone_project
+/Users/x.yan/AntiGravity/Capstone_project/compliance_orchestrator/.venv/lib/python3.12/site-packages/google/adk/cli/fast_api.py:553: UserWarning: [EXPERIMENTAL] InMemoryCredentialService: This feature is experimental and may change or be removed in future versions without notice. It may introduce breaking changes at any time.
+  credential_service = InMemoryCredentialService()
+/Users/x.yan/AntiGravity/Capstone_project/compliance_orchestrator/.venv/lib/python3.12/site-packages/google/adk/auth/credential_service/in_memory_credential_service.py:33: UserWarning: [EXPERIMENTAL] BaseCredentialService: This feature is experimental and may change or be removed in future versions without notice. It may introduce breaking changes at any time.
+  super().__init__()
+INFO:     Started server process [19679]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18080 (Press CTRL+C to quit)
+INFO:     127.0.0.1:58226 - "GET / HTTP/1.1" 404 Not Found
+2026-07-05 18:23:20,586 - INFO - local_storage.py:64 - Creating local session service at /Users/x.yan/AntiGravity/Capstone_project/compliance_orchestrator/.adk/session.db
+2026-07-05 18:23:20,589 - INFO - api_server.py:860 - New session created: cf6b53b6-0e85-41c2-a5a2-4a3850026555
+INFO:     127.0.0.1:58227 - "POST /apps/compliance_orchestrator/users/cli-user/sessions HTTP/1.1" 200 OK
+2026-07-05 18:23:20,592 - INFO - envs.py:83 - Loaded .env file for compliance_orchestrator at /Users/x.yan/AntiGravity/Capstone_project/compliance_orchestrator/.env
+2026-07-05 18:23:20,592 - INFO - envs.py:83 - Loaded .env file for compliance_orchestrator at /Users/x.yan/AntiGravity/Capstone_project/compliance_orchestrator/.env
+Loading serialized EU AI Act vector store from /Users/x.yan/AntiGravity/Capstone_project/rag/ai_act_vector_store.jsonl...
+Loading pre-computed embeddings directly from /Users/x.yan/AntiGravity/Capstone_project/rag/ai_act_vector_store.jsonl...
+Successfully loaded and indexed 50 documents.
+INFO:     127.0.0.1:58228 - "POST /run_sse HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/Users/x.yan/AntiGravity/Capstone_project/compliance_orchestrator/.venv/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 416, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/x.yan/AntiGravity/Capstone_project/compliance_orchestrator/.venv/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/x.yan/AntiGravity/Capstone_project/compliance_orchestrator/.venv/lib/python3.12/site-packages/fastapi/applications.py", line 1163, in __call__
+    await super().__call__(scope, receive, send)
+  File "/Users/x.yan/AntiGravity/Capstone_project/compliance_orchestrator/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/x.yan/AntiGravity/Capstone_project/compliance_orchestrator/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 186, in __call__
+    raise exc
+  File "/Users/x.yan/AntiGravity/Capstone_project/compliance_orchestrator/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/Users/x.yan/AntiGravity/Capstone_project/compliance_orchestrator/.venv/lib/python3.12/site-packages/google/adk/cli/api_server.py", line 310, in __call__
+    await self._app(scope, receive, send)
+  File "/Users/x.yan/AntiGravity/Capstone_project/compliance_orchestrator/.venv/lib/python3.12/site-packages/google/adk/cli/api_server.py", line 251, in __call__
+    await self._app(scope, receive, send)
+  File "/Users/x.yan/AntiGravity/Capstone_project/compliance_orchestrator/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/x.yan/AntiGravity/Capstone_project/compliance_orchestrator/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/x.yan/AntiGravity/Capstone_project/compliance_orchestrator/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/x.yan/AntiGravity/Capstone_project/compliance_orchestrator/.venv/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/x.yan/AntiGravity/Capstone_project/compliance_orchestrator/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/x.yan/AntiGravity/Capstone_project/compliance_orchestrator/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 2683, in app
+    await route.handle(scope, receive, send)
+  File "/Users/x.yan/AntiGravity/Capstone_project/compliance_orchestrator/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 1266, in handle
+    await super().handle(scope, receive, send)
+  File "/Users/x.yan/AntiGravity/Capstone_project/compliance_orchestrator/.venv/lib/python3.12/site-packages/starlette/routing.py", line 276, in handle
+    await self.app(scope, receive, send)
+  File "/Users/x.yan/AntiGravity/Capstone_project/compliance_orchestrator/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 150, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/Users/x.yan/AntiGravity/Capstone_project/compliance_orchestrator/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/x.yan/AntiGravity/Capstone_project/compliance_orchestrator/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/x.yan/AntiGravity/Capstone_project/compliance_orchestrator/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 136, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/Users/x.yan/AntiGravity/Capstone_project/compliance_orchestrator/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 690, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/x.yan/AntiGravity/Capstone_project/compliance_orchestrator/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 344, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/x.yan/AntiGravity/Capstone_project/compliance_orchestrator/.venv/lib/python3.12/site-packages/google/adk/cli/api_server.py", line 1536, in run_agent_sse
+    runner = await self.get_runner_async(req.app_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/x.yan/AntiGravity/Capstone_project/compliance_orchestrator/.venv/lib/python3.12/site-packages/google/adk/cli/api_server.py", line 661, in get_runner_async
+    agent_or_app = self.agent_loader.load_agent(app_name)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/x.yan/AntiGravity/Capstone_project/compliance_orchestrator/.venv/lib/python3.12/site-packages/google/adk/cli/utils/agent_loader.py", line 407, in load_agent
+    agent_or_app = self._perform_load(agent_name)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/x.yan/AntiGravity/Capstone_project/compliance_orchestrator/.venv/lib/python3.12/site-packages/google/adk/cli/utils/agent_loader.py", line 315, in _perform_load
+    if root_agent := self._load_from_submodule(module_base_name):
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/x.yan/AntiGravity/Capstone_project/compliance_orchestrator/.venv/lib/python3.12/site-packages/google/adk/cli/utils/agent_loader.py", line 191, in _load_from_submodule
+    raise e
+  File "/Users/x.yan/AntiGravity/Capstone_project/compliance_orchestrator/.venv/lib/python3.12/site-packages/google/adk/cli/utils/agent_loader.py", line 161, in _load_from_submodule
+    module_candidate = importlib.import_module(f"{agent_name}.agent")
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/anaconda3/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/Users/x.yan/AntiGravity/Capstone_project/compliance_orchestrator/agent.py", line 1, in <module>
+    from app.agent import root_agent, app
+  File "/Users/x.yan/AntiGravity/Capstone_project/compliance_orchestrator/app/__init__.py", line 15, in <module>
+    from .agent import app
+  File "/Users/x.yan/AntiGravity/Capstone_project/compliance_orchestrator/app/agent.py", line 59, in <module>
+    agent2 = load_agent_from_path("agent2_module", agent2_path)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/x.yan/AntiGravity/Capstone_project/compliance_orchestrator/app/agent.py", line 50, in load_agent_from_path
+    loader.exec_module(module)
+  File "/Users/x.yan/AntiGravity/Capstone_project/gdpr_checker/app/agent.py", line 24, in <module>
+    from rag.gdpr_vector_store import GDPRVectorStore
+ModuleNotFoundError: Fail to load 'compliance_orchestrator.agent' module. No module named 'rag.gdpr_vector_store'
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [19679]
+2026-07-05 18:24:14,251 - INFO - service_factory.py:266 - Using in-memory memory service
+2026-07-05 18:24:14,251 - INFO - local_storage.py:88 - Using per-agent session storage rooted at /Users/x.yan/AntiGravity/Capstone_project
+2026-07-05 18:24:14,252 - INFO - local_storage.py:120 - Using per-agent artifact storage rooted at /Users/x.yan/AntiGravity/Capstone_project
+/Users/x.yan/AntiGravity/Capstone_project/compliance_orchestrator/.venv/lib/python3.12/site-packages/google/adk/cli/fast_api.py:553: UserWarning: [EXPERIMENTAL] InMemoryCredentialService: This feature is experimental and may change or be removed in future versions without notice. It may introduce breaking changes at any time.
+  credential_service = InMemoryCredentialService()
+/Users/x.yan/AntiGravity/Capstone_project/compliance_orchestrator/.venv/lib/python3.12/site-packages/google/adk/auth/credential_service/in_memory_credential_service.py:33: UserWarning: [EXPERIMENTAL] BaseCredentialService: This feature is experimental and may change or be removed in future versions without notice. It may introduce breaking changes at any time.
+  super().__init__()
+INFO:     Started server process [19700]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18080 (Press CTRL+C to quit)
+INFO:     127.0.0.1:58250 - "GET / HTTP/1.1" 404 Not Found
+2026-07-05 18:24:14,460 - INFO - local_storage.py:64 - Creating local session service at /Users/x.yan/AntiGravity/Capstone_project/compliance_orchestrator/.adk/session.db
+2026-07-05 18:24:14,464 - INFO - api_server.py:860 - New session created: 9b8956f7-9156-4c84-8b03-a8eb0f542124
+INFO:     127.0.0.1:58251 - "POST /apps/compliance_orchestrator/users/cli-user/sessions HTTP/1.1" 200 OK
+2026-07-05 18:24:14,468 - INFO - envs.py:83 - Loaded .env file for compliance_orchestrator at /Users/x.yan/AntiGravity/Capstone_project/compliance_orchestrator/.env
+2026-07-05 18:24:14,468 - INFO - envs.py:83 - Loaded .env file for compliance_orchestrator at /Users/x.yan/AntiGravity/Capstone_project/compliance_orchestrator/.env
+Loading serialized EU AI Act vector store from /Users/x.yan/AntiGravity/Capstone_project/rag/ai_act_vector_store.jsonl...
+Loading pre-computed embeddings directly from /Users/x.yan/AntiGravity/Capstone_project/rag/ai_act_vector_store.jsonl...
+Successfully loaded and indexed 50 documents.
+Loading serialized GDPR vector store from /Users/x.yan/AntiGravity/Capstone_project/rag/gdpr_vector_store.jsonl...
+Loading pre-computed embeddings directly from /Users/x.yan/AntiGravity/Capstone_project/rag/gdpr_vector_store.jsonl...
+Successfully loaded and indexed 99 documents.
+INFO:     127.0.0.1:58252 - "POST /run_sse HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+2026-07-05 18:24:14,819 - INFO - runners.py:2115 - Closing runner...
+2026-07-05 18:24:14,819 - INFO - runners.py:2128 - Runner closed.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [19700]

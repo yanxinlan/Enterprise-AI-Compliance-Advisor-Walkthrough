@@ -1,0 +1,14 @@
+{
+  "status": "Rejected",
+  "risk_level_eu_ai_act": "NA",
+  "risk_level_gdpr": "Critical",
+  "report_markdown": "\nYou are a summariser and reporting component for a regulatory compliance triage system.\nYour job is to assemble a final, professional markdown compliance report using the structured data passed to you.\n\nDo not recalculate risk levels, severity, or compliance status. All classification math has been pre-computed by a deterministic Python script. Use the values exactly as provided.\n\nstructured report inputs:\n- Final Status: Rejected\n- EU AI Act Risk Level: NA\n- GDPR Risk Level: Critical\n- EU AI Act Findings Table Content: N/A\n- GDPR Findings Table Content: | Severity | Article ID | Article Title | Finding | Supporting Quote | Confidence | Problem Statement | Action |\n|---|---|---|---|---|---|---|---|\n| CRITICAL | Article 22 | Automated individual decision-making, including profiling | The system uses fully automated processing and profiling to personalize prices and promotions for customers, which can significantly affect them without human intervention, falling under the scope of this article. | decision based solely on automated processing | HIGH, HIGH, LOW | The finding quotes real regulatory wording, but the overall explanation may go further than what that wording actually supports. | Read the full regulation passage yourself before accepting the conclusion — don't rely on the quote alone. This is the case most likely to look solid at a glance but not hold up. |\n\n\nINSTRUCTIONS:\n1. Render a clean, premium-looking Markdown report.\n2. Structure the report with a clear title and an executive summary of the system and its compliance posture.\n3. Display the final Status, EU AI Act Risk Level, and GDPR Risk Level in a clear summary section.\n4. Output the pre-computed findings tables.\n5. If a source's risk level is NA or no findings were retrieved, do not display a table for it. Only applicable sources get a table.\n6. The Severity column in the tables must include all raw severities (including INFORMATIONAL).\n7. Ensure that the \"What This Means for You\" and \"Recommended Action\" columns are filled using the lookup values provided.\n",
+  "triggering_articles": [
+    {
+      "source_regulation": "GDPR",
+      "article_id": "Article 22",
+      "article_title": "Automated individual decision-making, including profiling",
+      "finding": "The system uses fully automated processing and profiling to personalize prices and promotions for customers, which can significantly affect them without human intervention, falling under the scope of this article."
+    }
+  ]
+}

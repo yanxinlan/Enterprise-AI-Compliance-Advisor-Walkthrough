@@ -1,0 +1,7 @@
+{
+  "status": "Review Needed",
+  "risk_level_eu_ai_act": "NA",
+  "risk_level_gdpr": "Low",
+  "report_markdown": "**Status:** Review Needed\n**Risk Level — EU AI Act:** NA\n**Risk Level — GDPR:** Low\n\n### GDPR Compliance Findings\n\n| Severity | Article ID | Article Title | Finding | Supporting Quote | Confidence | What This Means for You | Recommended Action |\n|---|---|---|---|---|---|---|---|\n| INFORMATIONAL | Article 13 | Information disclosure | System must present privacy policy. | disclosure | HIGH, HIGH, HIGH | This finding is well-supported: it matches what we'd expect, points to real regulatory wording, and the explanation is consistent with that wording. | Proceed with your standard review. Confirm the finding and move on. |\n",
+  "triggering_articles": null
+}

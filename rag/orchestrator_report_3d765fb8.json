@@ -1,0 +1,14 @@
+{
+  "status": "Rejected",
+  "risk_level_eu_ai_act": "NA",
+  "risk_level_gdpr": "Critical",
+  "report_markdown": "### GDPR Compliance Findings\n\n| Severity | Article ID | Article Title | Finding | Supporting Quote | Confidence | What This Means for You | Recommended Action |\n|---|---|---|---|---|---|---|---|\n| CRITICAL | Article 9 | Special category processing | Violates consent rules for employee biometric tracking. | prohibited | HIGH, HIGH, HIGH | This finding is well-supported: it matches what we'd expect, points to real regulatory wording, and the explanation is consistent with that wording. | Proceed with your standard review. Confirm the finding and move on. |\n",
+  "triggering_articles": [
+    {
+      "source_regulation": "GDPR",
+      "article_id": "Article 9",
+      "article_title": "Special category processing",
+      "finding": "Violates consent rules for employee biometric tracking."
+    }
+  ]
+}
